@@ -45,3 +45,10 @@ A server may answer with a final response (for example `417 Expectation Failed`)
 - `STATE` — frozen map of state names: `INITIAL`, `WAITING`, `BODY_PENDING`, `BODY_SENT`, `COMPLETE`, `FAILED`.
 - `DEFAULT_TIMEOUT_MS` — the default wait, in milliseconds.
 - `InvalidTransitionError` — thrown on an illegal event; carries `state` and `event` properties.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
